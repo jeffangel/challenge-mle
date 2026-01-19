@@ -1,0 +1,25 @@
+[project]
+name = "cloud-mlops-minicase"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "azure-monitor-opentelemetry==1.4.0",
+    "boto3>=1.42.30",
+    "fastapi>=0.128.0",
+    "google-genai>=1.59.0",
+    "jinja2>=3.1.6",
+    "mlflow>=3.8.1",
+    "openai>=2.15.0",
+    "opentelemetry-api==1.21.0",
+    "opentelemetry-instrumentation==0.42b0",
+    "opentelemetry-instrumentation-fastapi==0.42b0",
+    "opentelemetry-instrumentation-logging==0.42b0",
+    "opentelemetry-instrumentation-requests==0.42b0",
+    "opentelemetry-sdk==1.21.0",
+    "pydantic-settings>=2.12.0",
+    "pyyaml>=6.0.3",
+    "requests>=2.32.5",
+    "uvicorn>=0.40.0",
+]

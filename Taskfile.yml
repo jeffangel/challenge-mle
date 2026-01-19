@@ -1,0 +1,64 @@
+version: "3"
+
+vars:
+  COMPOSE_FILE: docker-compose.yml
+  ENV_FILE: .env
+  MLFLOW_TRACKING_URI: http://localhost:5000
+  MLFLOW_EXPERIMENT_NAME: prompt-registry
+  PROMPT_PATH: prompts/llm/explain_concept_llm_v1.yaml
+
+tasks:
+  up:
+    desc: Levanta todos los servicios
+    cmds:
+      - docker compose --env-file {{.ENV_FILE}} -f {{.COMPOSE_FILE}} up -d --build
+    silent: false
+
+  down:
+    desc: Baja todos los servicios
+    cmds:
+      - docker compose --env-file {{.ENV_FILE}} -f {{.COMPOSE_FILE}} down
+    silent: false
+
+  logs:
+    desc: Ver logs de todos los servicios
+    cmds:
+      - docker compose --env-file {{.ENV_FILE}} -f {{.COMPOSE_FILE}} logs -f
+    silent: false
+
+  ps:
+    desc: Ver estado de los contenedores
+    cmds:
+      - docker compose --env-file {{.ENV_FILE}} -f {{.COMPOSE_FILE}} ps
+
+  rebuild:
+    desc: Reconstruir imágenes sin cache
+    cmds:
+      - docker compose --env-file {{.ENV_FILE}} -f {{.COMPOSE_FILE}} build --no-cache
+
+  restart:
+    desc: Reinicia los servicios
+    cmds:
+      - task down
+      - task up
+
+  clean:
+    desc: Elimina contenedores, redes y volúmenes
+    cmds:
+      - docker compose --env-file {{.ENV_FILE}} -f {{.COMPOSE_FILE}} down -v
+
+  api:run:
+    desc: Ejecutar la app FastAPI con Uvicorn (reload)
+    cmds:
+      - uvicorn app.main:app --host 0.0.0.0 --port 8080 --reload
+
+  prompts:register:
+    desc: Registrar prompt LLM en MLflow
+    env:
+      PYTHONPATH: .
+    cmds:
+      - >
+        python scripts/register_prompt.py
+        --mlflow-tracking-uri {{.MLFLOW_TRACKING_URI}}
+        --mlflow-experiment-name {{.MLFLOW_EXPERIMENT_NAME}}
+        --prompt-path {{.PROMPT_PATH}}

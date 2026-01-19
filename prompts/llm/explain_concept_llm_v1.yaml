@@ -1,0 +1,36 @@
+id: explain_concept_llm
+version: 1
+stage: dev
+
+description: >
+  Explica un concepto o tema utilizando únicamente el conocimiento general
+  del modelo de lenguaje, sin apoyarse en documentación o contexto externo.
+
+use_case: explicacion_general
+llm_family: gpt
+
+inputs:
+  domain: string
+  question: string
+  audience: string
+
+output:
+  format: paragraphs
+  tone: claro_y_profesional
+  language: es
+
+prompt: |
+  Eres un asistente experto en {{ domain }}.
+
+  Tu tarea es explicar el siguiente tema de forma clara, estructurada
+  y comprensible para una audiencia {{ audience }}.
+
+  --- TEMA ---
+  {{ question }}
+
+  --- INSTRUCCIONES ---
+  - Usa únicamente tu conocimiento general.
+  - No asumas acceso a documentación interna ni a fuentes externas.
+  - Evita tecnicismos innecesarios si la audiencia no es experta.
+  - Si el tema es complejo, descompón la explicación en partes.
+  - Mantén un tono claro, profesional y neutral.
